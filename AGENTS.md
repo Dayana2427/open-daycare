@@ -44,6 +44,7 @@ This version has breaking changes — APIs, conventions, and file structure may 
 
 ## Spec Driven Development - Skills
 
+- **Especificaciones de base de datos**: cualquier archivo de especificación relacionado con la base de datos debe guardarse en `specs/database/`.
 - /spec Usaremos esta habilidad para crear las especificaciones.
 - /spec-impl Usaremos esta skill para hacer las implementaciones.
 - /verify-spec Usaremos este comando para verificar los criterios de aceptación de una spec.
