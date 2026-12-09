@@ -38,6 +38,12 @@ This version has breaking changes — APIs, conventions, and file structure may 
 - **Migraciones obligatorias**: siempre que se manipule la base de datos, cualquier cambio de esquema o de datos debe realizarse mediante una migración. No aplicar modificaciones directas o manuales fuera de una migración; para operaciones DDL, usar `apply_migration`.
 - No exponer `service_role` ni claves secretas en clientes públicos; usar claves publicables en el frontend. Habilitar RLS en las tablas de esquemas expuestos y ejecutar los advisors después de cambios DDL.
 
+## Supabase en Next.js
+
+- Para interactuar con la base de datos de la aplicación, usar los paquetes oficiales de Supabase para Next.js: `@supabase/supabase-js` y `@supabase/ssr`.
+- Reutilizar los helpers de `utils/supabase/`: `client.ts` en Client Components, `server.ts` en Server Components, Server Actions y Route Handlers, y `middleware.ts` desde `proxy.ts` para refrescar la sesión y sincronizar las cookies.
+- Referencias oficiales: [supabase-js](https://supabase.com/docs/reference/javascript) y [creación de un cliente Supabase para SSR con Next.js](https://supabase.com/docs/guides/auth/server-side/nextjs).
+
 ## Agents
 
 - `spec-verifier`: Verifies acceptance criteria of a spec file. Reviews implementation against each criterion, fixes code/spec issues found, and marks checkboxes. Uses Playwright MCP with vision to compare screenshots against references, and Context7 MCP to validate Next.js best practices.
